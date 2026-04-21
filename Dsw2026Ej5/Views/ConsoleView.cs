@@ -26,7 +26,7 @@ public class ConsoleView
             }
             else if (opcion == "2")
             {
-                Console.WriteLine("Agregando vehículo...");
+                Console.WriteLine("Agregando vehículo...");                
             }
         }
         while (opcion != "3");
