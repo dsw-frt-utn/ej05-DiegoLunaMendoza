@@ -1,4 +1,6 @@
-﻿namespace Dsw2026Ej5.Views;
+﻿using Dsw2026Ej5.Domain;
+
+namespace Dsw2026Ej5.Views;
 
 public class ConsoleView
 {
@@ -26,7 +28,7 @@ public class ConsoleView
             }
             else if (opcion == "2")
             {
-                Console.WriteLine("Agregando vehículo...");                
+                AgregarVehiculo();
             }
         }
         while (opcion != "3");
@@ -61,7 +63,70 @@ public class ConsoleView
             Console.Write("-");
         }
     }
+    private static void AgregarVehiculo()
+    {
+        LimpiarPantalla();
+        DibujarLinea();
+        CentrarTexto("Agregar Vehículo", out int _);
+        DibujarLinea();
 
+        Console.Write("Patente: ");
+        string patente = Console.ReadLine() ?? "";
+
+        Console.Write("Marca: ");
+        string marca = Console.ReadLine() ?? "";
+
+        Console.Write("Modelo: ");
+        string modelo = Console.ReadLine() ?? "";
+
+        Console.Write("Año: ");
+        int anio = int.Parse(Console.ReadLine() ?? "0");
+
+        Console.Write("Capacidad de Carga: ");
+        double capacidadCarga = double.Parse(Console.ReadLine() ?? "0");
+
+        Console.WriteLine("Sucursales disponibles:");
+        List<string> sucursales = Controlador.GetSucursales();
+        for (int i = 0; i < sucursales.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {sucursales[i]}");
+        }
+        Console.Write("Elija sucursal (número): ");
+        int indexSucursal = int.Parse(Console.ReadLine() ?? "1") - 1;
+        string codigoSucursal = sucursales[indexSucursal].Split(" - ")[0];
+
+        Console.WriteLine("Tipo de vehículo:");
+        Console.WriteLine("1. Eléctrico");
+        Console.WriteLine("2. Combustible");
+        Console.Write("Elija tipo (número): ");
+        string opcionTipo = Console.ReadLine() ?? "1";
+
+        VehiculoTipo tipo;
+        double kwhBase = 0, kmPorLitro = 0, litrosExtra = 0;
+
+        if (opcionTipo == "1")
+        {
+            tipo = VehiculoTipo.Electrico;
+            Console.Write("kWh Base: ");
+            kwhBase = double.Parse(Console.ReadLine() ?? "0");
+        }
+        else
+        {
+            tipo = VehiculoTipo.Combustible;
+            Console.Write("Km por litro: ");
+            kmPorLitro = double.Parse(Console.ReadLine() ?? "0");
+            Console.Write("Litros extra: ");
+            litrosExtra = double.Parse(Console.ReadLine() ?? "0");
+        }
+
+        Controlador.AgregarVehiculo(tipo, patente, marca, modelo, anio,
+            capacidadCarga, codigoSucursal, kwhBase, kmPorLitro, litrosExtra);
+
+        _vehiculos = Controlador.GetVehiculos();
+        Console.WriteLine("\nVehículo agregado correctamente!");
+        Console.WriteLine("Presione una tecla para continuar...");
+        Console.ReadLine();
+    }
     private static void ListarVehiculos()
     {
         LimpiarPantalla();
