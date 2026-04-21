@@ -60,4 +60,18 @@ public class Persistencia
         InicializarSucursales();
         InicializarVehiculos();
     }
+    public static void AddVehiculo(Vehiculo vehiculo)
+    {
+        Vehiculos.Add(vehiculo);
+    }
+
+    public static List<Sucursal> GetSucursales()
+    {
+        return Sucursales;
+    }
+
+    public static Sucursal? GetSucursalPorCodigo(string codigo)
+    {
+        return Sucursales.Find(s => s.GetCodigo() == codigo);
+    }
 }

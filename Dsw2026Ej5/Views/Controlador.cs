@@ -32,4 +32,36 @@ public class Controlador
         }
         return (consumoElectricos, consumoCombustible);
     }
+    public static List<string> GetSucursales()
+    {
+        List<string> opciones = new List<string>();
+        foreach (Sucursal sucursal in Persistencia.GetSucursales())
+        {
+            opciones.Add(sucursal.GetCodigo() + " - " + sucursal.GetDireccion());
+        }
+        return opciones;
+    }
+
+    public static void AgregarVehiculo(VehiculoTipo tipo, string patente, string marca,
+        string modelo, int anio, double capacidadCarga, string codigoSucursal,
+        double kwhBase, double kmPorLitro, double litrosExtra)
+    {
+        Sucursal? sucursal = Persistencia.GetSucursalPorCodigo(codigoSucursal);
+
+        if (sucursal == null)
+            throw new ArgumentException("Sucursal no encontrada");
+
+        Vehiculo vehiculo;
+        if (tipo == VehiculoTipo.Electrico)
+        {
+            vehiculo = new VehiculoElectrico(patente, marca, modelo, anio,
+                capacidadCarga, sucursal, kwhBase);
+        }
+        else
+        {
+            vehiculo = new VehiculoCombustible(patente, marca, modelo, anio,
+                capacidadCarga, sucursal, kmPorLitro, litrosExtra);
+        }
+        Persistencia.AddVehiculo(vehiculo);
+    }
 }
